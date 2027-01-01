@@ -267,13 +267,17 @@ export class Game {
   /** A marker at the edge of the picture for each guest on the road, or lost, that can't be seen. */
   private edges() {
     const s = this.run, w = this.canvas.clientWidth, h = this.canvas.clientHeight, list: Chip[] = []
+    const below = document.body.classList.contains('touch') ? h > w ? 190 : 130 : 64
     for (const g of s.convoy.guests) {
       if (g.state === 'waiting' || g.state === 'parked' || g.state === 'parking') continue
       const p = this.screen(g.x, 1, g.z)
       if (p.x > 10 && p.x < w - 10 && p.y > 10 && p.y < h - 10) continue
       // Along the line from the middle of the screen, as far as a margin that keeps clear of the panels.
-      const dx = p.x - w / 2, dy = p.y - h / 2, k = Math.min(1, (w / 2 - 36) / Math.abs(dx || 1), (h / 2 - (dy < 0 ? 96 : 64)) / Math.abs(dy || 1))
-      list.push({ x: w / 2 + dx * k, y: h / 2 + dy * k, angle: Math.atan2(dx, -dy), status: s.convoy.status(g), colour: g.colour })
+      const dx = p.x - w / 2, dy = p.y - h / 2, k = Math.min(1, (w / 2 - 36) / Math.abs(dx || 1), (h / 2 - (dy < 0 ? 96 : below)) / Math.abs(dy || 1))
+      let x = w / 2 + dx * k, y = h / 2 + dy * k
+      // Those going the same way queue up the edge.
+      while (list.some(c => Math.abs(c.x - x) < 44 && Math.abs(c.y - y) < 56)) { if (Math.abs(x - w / 2) > w / 2 - 40) y -= 58; else x += x > w / 2 ? -46 : 46 }
+      list.push({ x, y, angle: Math.atan2(dx, -dy), status: s.convoy.status(g), colour: g.colour })
     }
     this.ui.chips(list)
   }

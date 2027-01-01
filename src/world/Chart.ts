@@ -41,7 +41,7 @@ export function drawChart(canvas: HTMLCanvasElement, t: number, names: boolean, 
     if (!names) { c.fillStyle = '#4a3b5c'; c.fillRect(u - s / 2, v - s * 1.6, s, s * 3.4); c.fillRect(u - s * 1.5, v - s * 0.8, s * 3, s) }
   }
   for (const p of pins) dot(p.x, p.z, p.kind === 'guest' ? (names ? t * 0.35 : t * 0.6) : names ? t * 0.6 : t * 1.2, PIN[p.kind])
-  if (names) for (const p of pins) if (p.kind !== 'guest') label(p.x * k + t / 2, p.z * k + t / 2 + (p.kind === 'church' ? t * 0.9 : -t * 1.15), p.kind === 'church' ? 'Stop here' : p.name, PIN[p.kind])
+  if (names) for (const [i, p] of pins.entries()) if (p.kind !== 'guest' && !pins.slice(0, i).some(o => o.name === p.name && Math.hypot(o.x - p.x, o.z - p.z) < 40)) label(p.x * k + t / 2, p.z * k + t / 2 + (p.kind === 'church' ? t * 0.9 : -t * 1.15), p.kind === 'church' ? 'Stop here' : p.name, PIN[p.kind])
   c.save()
   c.translate(truck.x * k + t / 2, truck.z * k + t / 2); c.rotate(-truck.yaw)
   const s = Math.max(9, t * 0.8)

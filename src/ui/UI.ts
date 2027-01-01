@@ -59,7 +59,7 @@ export class UI {
           <div class="card wedding"><b></b><span></span></div>
           <div class="card cake" hidden><b>Cake</b><span class="tiers"><i></i><i></i><i></i></span><i class="meter" aria-label="How far it is leaning"><i></i></i></div>
           <div class="card bride" hidden><span class="face"></span><b>Bride</b><i class="meter" aria-label="How calm she is"><i></i></i></div>
-          <div class="card convoy" hidden><b>Guests</b><span class="cars"></span><span class="lost"></span></div>
+          <div class="card convoy" hidden><b>Guests</b><span class="cars"></span><span class="astray"></span></div>
         </div>
         <button class="sign" aria-label="Open the map"></button>
         <button class="mini" aria-label="Open the map"><canvas width="216" height="168"></canvas></button>
@@ -216,7 +216,7 @@ export class UI {
     // In the order they are following, then everybody else.
     const order = [...shift.convoy.chain, ...cars.filter(g => !shift.convoy.chain.includes(g))].filter(g => cars.includes(g))
     this.html('.cars', order.map(g => `<i class="${shift.convoy.status(g)}" style="--car:${hex(g.colour)}">${icons.car}</i>`).join(''))
-    this.text('.lost', lost ? `${lost} lost` : '')
+    this.text('.astray', lost ? `${lost} lost` : '')
     convoy.classList.toggle('low', !!lost)
     const v = shift.vehicle, [c, r] = tileAt(v.position.x, v.position.z), street = streetAt(c, r)
     if (street !== this.street) { this.street = street; this.$('.sign').innerHTML = street && `<b>${street}</b>` }
