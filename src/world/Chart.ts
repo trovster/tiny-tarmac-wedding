@@ -18,14 +18,15 @@ export function drawChart(canvas: HTMLCanvasElement, t: number, names: boolean, 
   /** A name on a label. */
   const label = (u: number, v: number, text: string, colour: string, ink = '#fff', size = 0.78) => {
     c.font = `italic 900 ${t * size}px Barlow, sans-serif`
-    const wide = c.measureText(text).width + t * 0.4, x = Math.min(COLS * t - wide / 2, Math.max(wide / 2, u))
+    const wide = c.measureText(text).width + t * 0.4, x = u && Math.min(COLS * t - wide / 2, Math.max(wide / 2, u)) // (streets are drawn about their own middle, at 0)
     c.fillStyle = colour; c.fillRect(x - wide / 2, v - t * size * 0.65, wide, t * size * 1.3); c.fillStyle = ink; c.fillText(text, x, v + t * 0.05)
   }
   if (names) {
     for (const s of STREETS) {
       const along = s.row !== undefined, mid = (s.from + s.to) / 2
+      const down = s.col! > 18 ? 2 : 5.9 // clear of the churches' names
       c.save()
-      c.translate(((along ? mid : s.col!) + 0.5) * t, ((along ? s.row! : mid + 2) + 0.5) * t); if (!along) c.rotate(-Math.PI / 2)
+      c.translate(((along ? mid : s.col!) + 0.5) * t, ((along ? s.row! : mid + down) + 0.5) * t); if (!along) c.rotate(-Math.PI / 2)
       label(0, 0, s.name, '#fffaf0', '#7a4a2a', 0.64)
       c.restore()
     }

@@ -140,7 +140,7 @@ function home(kit: Town, name: Site, n: number) {
   b.box(0x8a5f7a, 1.1, 2.1, 0.12, { z: -0.76 })
   for (const x of [-2.8, 2.8]) g.box(0x54707f, 1.7, 1.3, 0.12, { x, y: 1, z: -0.78 })
   const stripes = (c: number) => { for (let i = 0; i < 12; i++) b.box(i % 2 ? CREAM : c, 0.72, 0.08, 1.2, { x: -3.96 + i * 0.72, y: 2.6, z: -0.25, rx: 0.34 }) }
-  if (name === 'bakery') { stripes(0xe05a86); b.cylinder(0xf7e8d0, 0.8, 0.8, { x: 3.4, y: 4.2, z: -3.4 }, 12).blob(0xf49ac1, 0.85, { x: 3.4, y: 5.1, z: -3.4, sy: 0.7 }, 2).blob(RED, 0.25, { x: 3.4, y: 5.8, z: -3.4 }, 1) }
+  if (name === 'bakery') { stripes(0xe05a86); b.cylinder(0xf7e8d0, 0.8, 0.8, { x: 4.1, y: 4.2, z: 2.6 }, 12).blob(0xf49ac1, 0.85, { x: 4.1, y: 5.1, z: 2.6, sy: 0.7 }, 2).blob(RED, 0.25, { x: 4.1, y: 5.8, z: 2.6 }, 1) }
   else if (name === 'pub') { stripes(0x2f6b45); for (const x of [-3.2, 3.2]) b.box(0x8a6238, 1.6, 0.6, 0.8, { x, z: -0.2 }); b.box(0x5b4636, 0.15, 3.4, 0.15, { x: 4.4, z: -0.4 }).box(0xffbe3d, 1.1, 0.9, 0.12, { x: 4.4, y: 2.6, z: -0.4 }) }
   else if (name === 'tearoom') { stripes(0x4fb0c9); for (const x of [-3.4, 3.4]) b.cylinder(CREAM, 0.8, 0.1, { x, y: 0.9, z: -0.1 }, 10).box(0x5b4636, 0.1, 0.9, 0.1, { x, z: -0.1 }) }
   else if (name === 'scouts') b.cylinder(CREAM, 0.08, 6, { x: -4.3, z: -0.4 }, 6).box(0x8456b8, 1.4, 0.9, 0.08, { x: -3.6, y: 5, z: -0.4 })

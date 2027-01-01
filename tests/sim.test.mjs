@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { after, test } from 'node:test'
 import { modules } from './harness.mjs'
 
-const { server, result: [P, W, S, { Bot }, V, C, Cargo, Store, { Traffic }] } = await modules(['world/Parish', 'world/World', 'game/Shift', 'game/Bot', 'game/Vehicle', 'game/Convoy', 'game/Cargo', 'game/Storage', 'world/Traffic'])
+const { server, result: [P, W, S, { Bot }, V, C, Cargo, Store, { Traffic }, { vacant }] } = await modules(['world/Parish', 'world/World', 'game/Shift', 'game/Bot', 'game/Vehicle', 'game/Convoy', 'game/Cargo', 'game/Storage', 'world/Traffic', 'game/Camera'])
 after(() => server.close())
 const DT = 1 / 120, idle = { steer: 0, throttle: 0, brake: 0, handbrake: 0 }, hold = { ...idle, handbrake: 1 }
 /** One wedding of these pickups, with nobody else about. */
@@ -250,4 +250,12 @@ test('storage: the best time and every star earned are kept, under this game’s
   assert.deepEqual(Store.loadBest('cake'), { time: 100, stars: [true, true, true] })
   assert([...kept.keys()].every(k => k.startsWith('tt-wedding')))
   delete globalThis.localStorage
+})
+
+test('markers: guests in the same direction each get a spot of their own, wherever they are on the edge', () => {
+  for (const wide of [375, 852, 1600]) for (let x = 36; x <= wide - 36; x += 0.5) {
+    const taken = []
+    for (let i = 0; i < 3; i++) taken.push(vacant(taken, x, 700, wide)) // it used to go back and forth for ever near the middle
+    assert.equal(new Set(taken.map(t => `${t.x},${t.y}`)).size, 3)
+  }
 })

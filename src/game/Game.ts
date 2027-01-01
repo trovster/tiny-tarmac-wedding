@@ -1,6 +1,7 @@
 import { Scene, Vector3, WebGLRenderer } from 'three'
 import { Haptics } from '../Haptics'
 import { Truck } from '../models'
+import { CHURCHES, ringOf } from '../world/Parish'
 import { Light } from '../world/Light'
 import { dispose, Scenery } from '../world/Scenery'
 import { snow } from '../world/Shapes'
@@ -8,7 +9,7 @@ import { TrafficModel, vehicleMood } from '../world/Vehicles'
 import { billed, UI, unlocked } from '../ui/UI'
 import type { Chip } from '../ui/UI'
 import { Bot } from './Bot'
-import { Overhead } from './Camera'
+import { Overhead, vacant } from './Camera'
 import { headlights, Puffs, SkidMarks } from './Effects'
 import { Input } from './Input'
 import { MOODS } from './Mood'
@@ -93,9 +94,19 @@ export class Game {
     this.draw()
   }
   private get aside() { return this.mode === 'title' ? this.canvas.clientWidth > this.canvas.clientHeight ? 0.2 : 0.0001 : 0 }
+  /** The church being pulled up at, to look up at it: from further off if it is the one that is wanted. */
+  private get sight() {
+    const p = this.run.vehicle.position, goal = this.run.goal?.kind === 'church' && this.run.church
+    let sight: { x: number; z: number; much: number } | undefined
+    for (const c of Object.values(CHURCHES)) {
+      const r = ringOf(c), from = c === goal ? 34 : 16, much = Math.min(1, (from - Math.hypot(r.x - p.x, r.z - p.z)) / (from * 0.6))
+      if (much > 0 && this.mode !== 'title') sight = { x: r.x, z: r.z - 22, much }
+    }
+    return sight
+  }
   private follow(dt: number, snap = false) {
     const group = this.run.convoy.guests.filter(g => g.state === 'following' || g.state === 'pulling')
-    this.view.update(this.run.vehicle, snap ? this.run.vehicle.position : this.truck.root.position, dt, this.aside, snap, group)
+    this.view.update(this.run.vehicle, snap ? this.run.vehicle.position : this.truck.root.position, dt, this.aside, snap, group, this.sight)
   }
   private wake() {
     try { this.sound ??= new Sound(this.muted); this.sound.setActive(true) } catch { /* sound is optional */ }
@@ -274,10 +285,8 @@ export class Game {
       if (p.x > 10 && p.x < w - 10 && p.y > 10 && p.y < h - 10) continue
       // Along the line from the middle of the screen, as far as a margin that keeps clear of the panels.
       const dx = p.x - w / 2, dy = p.y - h / 2, k = Math.min(1, (w / 2 - 36) / Math.abs(dx || 1), (h / 2 - (dy < 0 ? 96 : below)) / Math.abs(dy || 1))
-      let x = w / 2 + dx * k, y = h / 2 + dy * k
-      // Those going the same way queue up the edge.
-      while (list.some(c => Math.abs(c.x - x) < 44 && Math.abs(c.y - y) < 56)) { if (Math.abs(x - w / 2) > w / 2 - 40) y -= 58; else x += x > w / 2 ? -46 : 46 }
-      list.push({ x, y, angle: Math.atan2(dx, -dy), status: s.convoy.status(g), colour: g.colour })
+      // Those going the same way queue up along the edge.
+      list.push({ ...vacant(list, w / 2 + dx * k, h / 2 + dy * k, w), angle: Math.atan2(dx, -dy), status: s.convoy.status(g), colour: g.colour })
     }
     this.ui.chips(list)
   }
