@@ -213,6 +213,5 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 .4em; }
   .order { max-width: 46vw; }
   .touch .sign, .sign { bottom: calc(6px + var(--b)); }
   .toast { top: 24%; }
-  .card.wedding span { display: none; }
   .order { flex-wrap: wrap; }
 }

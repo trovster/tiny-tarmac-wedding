@@ -129,7 +129,8 @@ export class Game {
   demo(i = Math.max(2, SHIFTS.findLastIndex((s, i) => unlocked(i) && s.id !== 'christmas'))) {
     this.load(new Shift(SHIFTS[i])); this.bot = new Bot(this.run)
     // Skip to where the guests are on the road behind.
-    for (let t = 0; t < 90 && !(this.run.convoy.chain.length >= 2 && this.run.vehicle.speed > 6 && t > 24); t += STEP) this.run.step(STEP, this.bot.input(STEP))
+    const together = () => { const c = this.run.convoy; return c.chain.length >= 2 && c.chain.every(g => g.state === 'following' && c.excess(g) < 3) }
+    for (let t = 0; t < 90 && !(t > 24 && this.run.vehicle.speed > 6 && together()); t += STEP) this.run.step(STEP, this.bot.input(STEP))
     this.run.events = []
     this.follow(0, true)
   }

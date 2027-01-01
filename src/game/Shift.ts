@@ -22,11 +22,11 @@ const guests = (at: Site, n: number): Pickup => ({ kind: 'guests', at, n })
 
 /** par: the bot's time (s), with a little to spare, and checked by the tests. It is also when the vicar expects you. */
 export const SHIFTS: ShiftDef[] = [
-  { id: 'cake', name: 'Cake Run', traffic: 2, par: 120, stages: [{ church: 'dome', pickups: [cake] }, { church: 'round', pickups: [cake] }] },
-  { id: 'bride', name: 'The Bride', traffic: 3, par: 150, stages: [{ church: 'cathedral', pickups: [bride('nan')] }, { church: 'abbey', pickups: [bride('cottage')] }] },
-  { id: 'convoy', name: 'Follow Me', traffic: 3, par: 180, stages: [{ church: 'round', pickups: [guests('pub', 3)] }, { church: 'abbey', pickups: [guests('scouts', 2), guests('tearoom', 2)] }] },
-  { id: 'day', name: 'Big Day', traffic: 4, par: 240, stages: [{ church: 'abbey', pickups: [cake, guests('pub', 2)] }, { church: 'dome', pickups: [bride('flat'), guests('club', 3)] }] },
-  { id: 'christmas', name: 'Christmas', traffic: 4, par: 270, stages: [{ church: 'cathedral', pickups: [cake, bride('nan'), guests('tearoom', 2), guests('pub', 3)] }, { church: 'dome', pickups: [cake] }] },
+  { id: 'cake', name: 'Cake Run', traffic: 2, par: 130, stages: [{ church: 'round', pickups: [cake] }, { church: 'cathedral', pickups: [cake] }] },
+  { id: 'bride', name: 'The Bride', traffic: 3, par: 145, stages: [{ church: 'abbey', pickups: [bride('nan')] }, { church: 'spire', pickups: [bride('cottage')] }] },
+  { id: 'convoy', name: 'Follow Me', traffic: 3, par: 155, stages: [{ church: 'dome', pickups: [guests('pub', 3)] }, { church: 'spire', pickups: [guests('scouts', 2), guests('tearoom', 2)] }] },
+  { id: 'day', name: 'Big Day', traffic: 4, par: 255, stages: [{ church: 'abbey', pickups: [cake, guests('pub', 2)] }, { church: 'dome', pickups: [bride('flat'), guests('club', 3)] }] },
+  { id: 'christmas', name: 'Christmas', traffic: 4, par: 285, stages: [{ church: 'dome', pickups: [cake, bride('nan'), guests('tearoom', 2), guests('pub', 3)] }, { church: 'cathedral', pickups: [cake] }] },
 ]
 
 /** How near the middle of the ring the truck stops (m), and how long it takes to load or hand over (s). */
@@ -135,7 +135,7 @@ export class Shift {
     if (this.running && !this.done) this.time += dt
     world.movers = traffic.movers.map(m => m.wall)
     v.step(dt, input, world)
-    traffic.step(dt, v, convoy.guests.filter(g => g.state === 'following' || g.state === 'parking').map(g => g.wall))
+    traffic.step(dt, v, convoy.guests.filter(g => g.state !== 'waiting' && g.state !== 'parked').map(g => g.wall))
     for (const m of traffic.honks) this.emit('honk', { at: { x: m.x, z: m.z } })
     this.toppled = v.up.y < 0.4 ? this.toppled + dt : 0
     if (this.toppled > 1.5 || !Number.isFinite(v.position.x)) this.recover()
