@@ -50,7 +50,7 @@ export class UI {
       <section class="title" aria-label="Title screen">
         <div class="lockup">${LOGO}</div>
         <div class="levels"></div>
-        <p class="keys"><span><kbd>← → ↑ ↓</kbd> or <kbd>WASD</kbd> Drive</span><span><kbd>Space</kbd> Handbrake</span><span><kbd>N</kbd> Map</span><span><kbd>H</kbd> Horn</span><span><kbd>P</kbd> Pause</span><span><kbd>R</kbd> Reset</span></p>
+        <p class="keys"><span><kbd>← → ↑ ↓</kbd> or <kbd>WASD</kbd> Drive</span><span><kbd>Space</kbd> Handbrake</span><span><kbd>H</kbd> Horn</span><span><kbd>L</kbd> Lights</span><span><kbd>R</kbd> Reset</span><span><kbd>M</kbd> Map</span></p>
       </section>
       <div class="markers" aria-hidden="true"></div>
       <section class="hud" aria-label="Shift">
@@ -69,7 +69,7 @@ export class UI {
       <div class="touch-controls">
         <div class="steer">${pad('left', 'Steer left', icons.left)}${pad('right', 'Steer right', icons.right)}</div>
         <div class="stick" aria-label="Thumbstick: push the way you want to go"><i></i></div>
-        <div class="pedals">${pad('brake', 'Brake and reverse', icons.down, 'Brake')}${pad('throttle', 'Drive', icons.up, 'Drive')}</div>
+        <div class="pedals">${pad('handbrake', 'Handbrake', icons.handbrake)}${pad('brake', 'Brake and reverse', icons.down, 'Brake')}${pad('throttle', 'Drive', icons.up, 'Drive')}</div>
         ${pad('reset', 'Reset the truck', icons.reset)}
       </div>
       <section class="sheet paused" aria-label="Paused" hidden><div>

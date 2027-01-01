@@ -100,13 +100,13 @@ body:not(.touch) .touch-controls { display: none; }
 .steer, .pedals { position: absolute; bottom: calc(var(--gap) + var(--b)); display: flex; align-items: flex-end; gap: clamp(8px, 1.6vmin, 16px); }
 .steer { left: calc(var(--gap) + var(--l)); }
 .pedals { right: calc(var(--gap) + var(--r)); }
+.pad.handbrake { width: clamp(54px, 10vmin, 84px); height: clamp(54px, 10vmin, 84px); font-size: clamp(24px, 4.6vmin, 40px); }
 .pad.throttle { height: clamp(88px, 18vmin, 150px); }
-.pad.reset { position: absolute; left: calc(var(--gap) + var(--l)); bottom: calc(var(--gap) * 2 + var(--b) + clamp(88px, 18vmin, 150px)); width: clamp(48px, 8vmin, 64px); height: clamp(48px, 8vmin, 64px); font-size: clamp(20px, 3.4vmin, 28px); }
+.pad.reset { position: absolute; right: calc(var(--gap) + var(--r)); top: calc(var(--gap) * 2 + var(--t) + clamp(44px, 7.4vmin, 60px)); width: clamp(44px, 7.4vmin, 60px); height: clamp(44px, 7.4vmin, 60px); font-size: clamp(20px, 3.4vmin, 28px); }
 .stick { display: none; position: absolute; left: calc(var(--gap) + var(--l)); bottom: calc(var(--gap) + var(--b)); width: clamp(150px, 32vmin, 260px); aspect-ratio: 1; border-radius: 50%; background: #26272d8c; border: 3px solid #fff6e480; touch-action: none; }
 .stick i { position: absolute; inset: 29%; border-radius: 50%; background: var(--yellow); box-shadow: 0 5px 0 #b57b12; }
 .sticks .stick { display: block; }
 .sticks :is(.steer, .pad.throttle, .pad.brake) { display: none; }
-.sticks .pad.reset { bottom: calc(var(--gap) * 2 + var(--b) + clamp(150px, 32vmin, 260px)); }
 
 /* Title */
 .title { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: clamp(10px, 3vh, 34px); padding: var(--gap) var(--gap) var(--gap) calc(5vw + var(--l)); transition: opacity .25s; }

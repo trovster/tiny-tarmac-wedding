@@ -40,12 +40,12 @@ Three stars a shift: get them married, beat par, and spoil nothing, which means 
 | --- | --- | --- |
 | Drive, brake and reverse | Up and down, or W and S | Drive and Brake |
 | Steer | Left and right, or A and D | Arrows, or a thumbstick (set in the pause menu) |
-| Handbrake | Space or Shift | |
-| Map | N or Tab | Map button |
+| Handbrake | Space | Hand button |
+| Map | M or Tab | Map button |
 | Horn | H | Tap the road |
 | Headlamps | L | |
 | Back on the road | R | Reset button |
-| Pause, sound | P or Escape, M | Buttons at the top |
+| Pause, sound | P or Escape, N | Buttons at the top |
 
 `?shift=1` to `?shift=5` starts a shift straight away, `?unlock` opens them all, and `?touch=1` shows the touch controls on a desktop.
 
