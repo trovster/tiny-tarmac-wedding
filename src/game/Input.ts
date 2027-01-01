@@ -40,6 +40,8 @@ export class Input implements DriveInput {
     addEventListener('keydown', e => {
       const c = KEYS[e.code]
       if (!c || e.metaKey || e.ctrlKey || e.altKey || e.code === 'Space' && e.target instanceof HTMLButtonElement && e.target.matches(':focus-visible')) return
+      // Tab opens the map on the road; in the menus it is how a keyboard gets about.
+      if (e.code === 'Tab' && !/playing|chart/.test(document.body.dataset.screen ?? '')) return
       e.preventDefault()
       if (!e.repeat) this.press(c, 'key:' + e.code)
     }, options)
