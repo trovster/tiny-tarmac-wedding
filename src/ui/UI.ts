@@ -50,7 +50,7 @@ export class UI {
       <section class="title" aria-label="Title screen">
         <div class="lockup">${LOGO}</div>
         <div class="levels"></div>
-        <p class="keys"><span><kbd>← → ↑ ↓</kbd> or <kbd>WASD</kbd> Drive</span><span><kbd>Space</kbd> Handbrake</span><span><kbd>H</kbd> Horn</span><span><kbd>L</kbd> Lights</span><span><kbd>R</kbd> Reset</span><span><kbd>M</kbd> Map</span></p>
+        <p class="keys"><span><kbd>← → ↑ ↓</kbd> or <kbd>WASD</kbd> Drive</span><span><kbd>Space</kbd> Handbrake</span><span><kbd>H</kbd> Horn</span><span><kbd>L</kbd> Lights</span><span><kbd>R</kbd> Reset</span><span><kbd>N</kbd> Map</span></p>
       </section>
       <div class="markers" aria-hidden="true"></div>
       <section class="hud" aria-label="Shift">

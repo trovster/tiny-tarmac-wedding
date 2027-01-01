@@ -5,7 +5,7 @@ export type Control = 'left' | 'right' | 'throttle' | 'brake' | 'handbrake' | 'h
 const KEYS: Record<string, Control> = {
   ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
   ArrowUp: 'throttle', KeyW: 'throttle', ArrowDown: 'brake', KeyS: 'brake',
-  Space: 'handbrake', KeyH: 'horn', KeyR: 'reset', KeyP: 'pause', Escape: 'pause', KeyM: 'map', KeyL: 'lights', KeyN: 'mute', Tab: 'map',
+  Space: 'handbrake', KeyH: 'horn', KeyR: 'reset', KeyP: 'pause', Escape: 'pause', KeyN: 'map', KeyL: 'lights', KeyM: 'mute', Tab: 'map',
 }
 
 /**
