@@ -64,6 +64,36 @@ await run('document.fonts.ready.then(() => document.fonts.size)')
 await sleep(200)
 await shot('ui/logo.webp', 'webp', 90)
 
-// 3. Social card: to do, from the running game, once there is one.
+// 3. Social card: the running game with the logo over it, staged outside the Cathedral on a golden evening: cake and bride
+// aboard and three cars behind, heading west, so that the logo has the left and the wedding the right.
+await open(new URL('?shift=4&unlock', URL_).href, 1200, 630)
+for (let t = 0; !await run('!!window.game && !document.getElementById("splash")'); t++) { if (t > 100) throw new Error('The game did not start: is npm run dev running?'); await sleep(200) }
+await run(`(async () => {
+  const { Trail } = await import('/src/game/Convoy.ts'), { Bride, Cake } = await import('/src/game/Cargo.ts')
+  const s = game.run, v = s.vehicle, west = -Math.PI / 2, x = 196, z = 61.6, idle = { steer: 0, throttle: 0, brake: 0, handbrake: 1 }
+  game.renderer.setAnimationLoop(null)
+  s.traffic.movers.length = 0
+  s.jobs = []; s.stage = 0; s.def = { ...s.def, stages: [{ church: 'cathedral', pickups: [] }] }
+  v.reset(x, z, west); s.cake = new Cake(); s.bride = new Bride()
+  s.done = true // or, outside a church with nothing left to collect, the cars would turn in to park
+  s.convoy.trail = new Trail(x, z, west)
+  const cars = [1, 4, 0].map((id, i) => { const g = s.convoy.add(x + 8.8 + i * 6.4, z, west, ''); Object.defineProperty(g, 'colour', { value: [0x4fb0c9, 0xf2c94c, 0x8456b8][i] }); return g })
+  s.convoy.collect(cars)
+  cars.forEach((g, i) => Object.assign(g, { s: 20 - 8.8 - i * 6.4, passed: 20, x: x + 8.8 + i * 6.4, z, ox: 0, oz: 0 }))
+  game.mode = 'title'; game.bot = { input: () => idle }; game.ending = 1e3 // done, but not yet time to start another
+  document.querySelector('.ui').hidden = true
+  let now = performance.now(); performance.now = () => now; game.last = now
+  for (let i = 0; i < 50; i++) { now += 1000 / 60; game.frame() }
+  game.pointers.root.visible = false
+  const c = game.view.camera, at = v.position
+  game.view.focus.set(at.x - 3, 0, at.z - 6); c.position.set(at.x - 3.4, 27.5, at.z + 27.5); c.lookAt(at.x - 3.4, 0, at.z - 6); game.draw()
+})()`)
+await sleep(450)
+const scene = (await send('Page.captureScreenshot', { format: 'png' })).data
+await page(`<style>${face}body{margin:0;width:1200px;height:630px;overflow:hidden;background:url(data:image/png;base64,${scene}) center/cover}
+div{position:absolute;inset:0;background:linear-gradient(90deg,${BG}d9 0,${BG}8c 30%,transparent 52%)}svg{position:absolute;left:36px;top:150px;width:540px;overflow:visible}</style><div></div>${LOGO}`, 1200, 630)
+await run('document.fonts.ready.then(() => document.fonts.size)')
+await sleep(300)
+await shot('img/og-image.jpg', 'jpeg', 84)
 ws.close()
 done()
