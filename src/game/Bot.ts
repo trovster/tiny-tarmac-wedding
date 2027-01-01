@@ -76,7 +76,7 @@ export class Bot {
     }
     for (let j = this.i, d = 0; j < this.line.length - 1 && d < 8 + v.speed * 2; j++) {
       const q = this.line[j]; d = from(q)
-      if (d > 3 && world.movers.some(w => apart(q.x, q.z, q.x, q.z, w) < 1.7)) { want = Math.min(want, Math.sqrt(3 * Math.max(0, d - 7))); blocked = d < 9; break }
+      if (d > 3 && world.movers.some(w => apart(q.x, q.z, q.x, q.z, w) < 1.5)) { want = Math.min(want, Math.sqrt(3 * Math.max(0, d - 7))); blocked = d < 9; break }
     }
     // Stuck against something: back up for a moment with the wheels turned the other way.
     const stopped = arrived || waiting

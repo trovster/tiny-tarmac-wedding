@@ -183,6 +183,7 @@ test('awkward: reversing down the road winds the trail in, and they back up out 
   const deep = steer(s, 5, { ...idle, brake: 0.6 })
   assert(s.vehicle.signedSpeed < -2 && s.convoy.trail.head < head, 'reversing')
   assert(deep < 0.5 && Math.abs(Math.sin(s.vehicle.yaw - yaw)) < 0.5)
+  assert.equal(s.hits.bumper, 0, 'backing off is not run into')
   finishes(s)
 })
 test('awkward: turning round in the road, and meeting your own convoy coming the other way', () => {

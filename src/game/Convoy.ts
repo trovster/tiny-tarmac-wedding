@@ -269,6 +269,8 @@ export class Convoy {
     const mx = x - g.x, mz = z - g.z
     g.x = x; g.z = z
     if (g.state === 'following') { g.ox += mx; g.oz += mz }
-    if (t.speed > 3.5 && g.dented <= 0 && g.state !== 'parking') { g.dented = 5; this.events.push({ type: 'bumper', guest: g }) }
+    // Only a car that is run into pays: not one that is backing off as fast as the truck comes.
+    const closing = t.signed * (Math.sin(t.yaw) * nx + Math.cos(t.yaw) * nz) - g.v * (Math.sin(g.yaw) * nx + Math.cos(g.yaw) * nz)
+    if (closing > 3 && g.dented <= 0 && g.state !== 'parking') { g.dented = 5; this.events.push({ type: 'bumper', guest: g }) }
   }
 }
