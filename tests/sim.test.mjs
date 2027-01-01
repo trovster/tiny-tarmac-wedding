@@ -103,7 +103,7 @@ test('cake: it is counted when it gets to church, and none at all is the end', (
 })
 test('bride: hard driving upsets her, calm driving brings her round, and a bang does neither any good', () => {
   const b = new Cargo.Bride()
-  for (let t = 0; t < 2; t += DT) b.step(DT, 0, 10, false)
+  for (let t = 0; t < 3.5; t += DT) b.step(DT, 0, 10, false)
   assert(b.calm < 30 && ['upset', 'crying'].includes(Cargo.feeling(b.calm)))
   const low = b.calm
   for (let t = 0; t < 10; t += DT) b.step(DT, 0, 0, false)

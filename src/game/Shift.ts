@@ -159,7 +159,7 @@ export class Shift {
     for (const p of felled) { this.hits[p.kind]++; this.emit('bill', { bill: p.kind, at: { x: p.x, z: p.z } }) }
     const bang = wall > 1 ? wall : !felled.length && post > 1 ? post : 0
     if (bang) {
-      this.emit('bump', { power: bang }); this.cake?.knock(bang); this.bride?.jolt(bang * 5)
+      this.emit('bump', { power: bang }); this.cake?.knock(bang); this.bride?.jolt(bang * 3)
       if (wall > 1) for (const m of traffic.movers) if (far(m, v.position) < 8) m.leanSpeed += wall * 0.12
     } else if (bump > 0.8) this.emit('bump', { power: bump * 0.5 })
 

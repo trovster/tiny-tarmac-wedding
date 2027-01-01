@@ -35,7 +35,7 @@ export class Cake {
 }
 
 /** How hard she can be thrown about before she minds (m/s²). */
-const COMFORT = 3.6
+const COMFORT = 4.6
 export type Feeling = 'happy' | 'fine' | 'upset' | 'crying'
 export const feeling = (calm: number): Feeling => calm >= 75 ? 'happy' : calm >= 50 ? 'fine' : calm >= 25 ? 'upset' : 'crying'
 export class Bride {
@@ -47,8 +47,8 @@ export class Bride {
   step(dt: number, forward: number, left: number, rough: boolean) {
     const push = Math.hypot(forward, left)
     this.sway += (clamp(-left * 0.04, -0.35, 0.35) - this.sway) * Math.min(1, dt * 6)
-    const upset = Math.max(0, push - COMFORT) * 6 + (rough ? 7 : 0)
-    this.calm = clamp(this.calm + (upset ? -upset : push < 2 ? 2.5 : 0) * dt, 0, 100)
+    const upset = Math.max(0, push - COMFORT) * 4.5 + (rough ? 6 : 0)
+    this.calm = clamp(this.calm + (upset ? -upset : push < 3 ? 4 : 0) * dt, 0, 100)
     this.lowest = Math.min(this.lowest, this.calm)
     return feeling(this.calm)
   }
