@@ -87,13 +87,13 @@ body:not([data-screen=playing]) .markers { display: none; }
 .touch .mini { display: none; }
 .touch .sign { bottom: calc(var(--gap) * 2 + var(--b) + clamp(88px, 18vmin, 150px)); }
 .tools { inset: auto !important; right: calc(var(--gap) + var(--r)) !important; top: calc(var(--gap) + var(--t)) !important; display: flex; gap: 8px; }
-.tools button { width: clamp(44px, 7.4vmin, 60px); aspect-ratio: 1; display: grid; place-items: center; font-size: clamp(22px, 3.8vmin, 32px); background: var(--ink); clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%); }
+.tools button { position: relative; width: clamp(44px, 7.4vmin, 60px); aspect-ratio: 1; display: grid; place-items: center; font-size: clamp(22px, 3.8vmin, 32px); background: var(--ink); clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%); }
 .tools .pause { color: var(--yellow); }
 .tools svg :is(path, circle, rect) { stroke-width: 2.4; }
 
 /* Touch controls */
 body:not(.touch) .touch-controls { display: none; }
-.pad { display: grid; place-items: center; align-content: center; width: clamp(64px, 13vmin, 112px); height: clamp(64px, 13vmin, 112px); font-size: clamp(28px, 6vmin, 50px); background: #26272db8; border: 3px solid #fff6e4a8; border-radius: 22%; touch-action: none; }
+.pad { position: relative; display: grid; place-items: center; align-content: center; width: clamp(64px, 13vmin, 112px); height: clamp(64px, 13vmin, 112px); font-size: clamp(28px, 6vmin, 50px); background: #26272db8; border: 3px solid #fff6e4a8; border-radius: 22%; touch-action: none; }
 .pad svg :is(path, circle) { stroke-width: 2.6; }
 .pad span { font-size: clamp(11px, 1.9vmin, 16px); line-height: 1; }
 .pad.pressed { background: var(--yellow); color: var(--ink); border-color: var(--yellow); scale: .94; }
@@ -142,7 +142,7 @@ kbd { font: inherit; color: var(--yellow); }
 .sheet > div { display: grid; gap: clamp(8px, 1.7vmin, 14px); width: min(92vw, 420px); padding: clamp(16px, 3.4vmin, 30px) clamp(20px, 4vmin, 36px); margin: 12px; background: var(--ink); border: 6px solid #fff; border-radius: 10px; animation: pop .3s cubic-bezier(.3, 1.6, .5, 1); }
 .sheet h2 { margin: 0; font-size: clamp(34px, 7.4vmin, 58px); line-height: 1; color: var(--yellow); text-align: center; }
 .paused h2 { margin-bottom: clamp(6px, 2vmin, 18px); font-size: clamp(28px, 6vmin, 46px); }
-.big { display: flex; align-items: center; justify-content: center; gap: .5em; min-height: 48px; padding: .4em 1em; font-size: clamp(18px, 3.3vmin, 24px); background: var(--yellow); color: var(--ink); clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
+.big { position: relative; display: flex; align-items: center; justify-content: center; gap: .5em; min-height: 48px; padding: .4em 1em; font-size: clamp(18px, 3.3vmin, 24px); background: var(--yellow); color: var(--ink); clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
 .big svg :is(path, circle) { stroke-width: 3; }
 .big.plain { background: #4a4b54; color: var(--cream); }
 .big:is(:hover, :focus-visible) { filter: brightness(1.14); }
